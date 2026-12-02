@@ -109,7 +109,7 @@ h2 .count { font-size: clamp(3rem, 8vw, 6.5rem); line-height: .8; letter-spacing
 
 /* main visual */
 .banner, .hero-video .frame { padding: clamp(8px, 1.2vw, 14px); }
-.banner { width: fit-content; max-width: 100%; margin: 0 auto 32px; }
+.banner { width: min(100%, 780px); margin: 0 auto 32px; }
 .banner.wide { width: 100%; }
 .banner img { width: 100%; height: auto; background: var(--paper); }
 .hero-video { margin-bottom: 32px; }
@@ -147,3 +147,6 @@ footer p { margin: 0; }
   dl div { grid-template-columns: 120px 1fr; }
   .nav div a:nth-child(n+4) { display: none; }
 }
+
+/* landscape gallery images share one 16:9 frame so neighbours match */
+.gallery .land img { aspect-ratio: 16 / 9; object-fit: cover; width: 100%; }
