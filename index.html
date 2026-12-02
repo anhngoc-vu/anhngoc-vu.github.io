@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=1796202438">
+<link rel="stylesheet" href="style.css?v=1796206739">
 </head>
 <body>
 <nav class="nav">
@@ -16,6 +16,7 @@
   <div>
     <a href="#experience">Experience</a>
     <a href="#branded-video-content">Branded video content</a><a href="#social-media-content">Social media content</a><a href="#viral-video">Viral video</a><a href="#itvc">iTVC</a>
+    <button type="button" class="nav-cta js-contact">Contact</button>
   </div>
 </nav>
 <header class="hero" id="top">
@@ -24,7 +25,8 @@
     <h1>Ngọc Vũ</h1>
     <div class="chips"><span class='chip'>MMA Smarties Award Winner — Mobile Video Campaign of the Year</span></div>
     <p class="bio">A brand and communications strategist with 15 years of experience building brands and leading integrated marketing and digital campaigns for leading brands in Vietnam, including Coca-Cola, Nestlé, Masan Consumer, Grab and Harley-Davidson.</p><p class="bio">Currently leading brand communications at PGI, overseeing lifestyle, professional and automotive audio portfolios for JBL, JBL Professional, AKG, Wharfedale Pro, TEAC, LUXMAN and ONKYO.</p><p class="bio">Experienced in brand strategy, content development, campaign optimization and performance analytics, with a strong focus on leading teams, driving cross-functional collaboration and delivering communication strategies aligned with business objectives and brand positioning.</p>
-    <p class="contact"><a href="https://www.linkedin.com/in/anhngoc-vu/" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:vu.anhngoc29@gmail.com">vu.anhngoc29@gmail.com</a><a href="tel:+84906600626">(84) 906 600 626</a></p>
+    <p class="open"><span class="dot"></span>Open to Brand Manager / Marketing Leader role</p>
+    <div class="cta-row"><button type="button" class="btn-solid js-contact">Contact me</button><a class="btn-line" href="https://www.linkedin.com/in/anhngoc-vu/" target="_blank" rel="noopener">LinkedIn &nearr;</a></div>
   </div>
   <figure class="hero-photo frame"><img src="assets/img/6f7f15e235.jpg" alt="Ngọc Vũ"></figure>
 </header>
@@ -406,8 +408,21 @@
 </article>
 </section>
 </main>
+<section class="closing" id="contact">
+  <p class="open"><span class="dot"></span>Open to Brand Manager / Marketing Leader role</p>
+  <h2 class="closing-h">Let's build something<br>people remember.</h2>
+  <div class="cta-row"><button type="button" class="btn-solid js-contact">Contact me</button><a class="btn-line" href="https://www.linkedin.com/in/anhngoc-vu/" target="_blank" rel="noopener">LinkedIn &nearr;</a></div>
+</section>
 <footer><p>&copy; Ngọc Vũ</p><a href="#top">Back to top &uarr;</a></footer>
 <div class="lightbox" id="lb"><img alt=""></div>
+<dialog id="contact-dlg">
+  <form method="dialog"><button class="x" aria-label="Close">&times;</button></form>
+  <h3>Get in touch</h3>
+  <p>I'm open to Brand Manager / Marketing Leader opportunities.</p>
+  <p class="addr" id="dlg-addr" aria-live="polite"></p>
+  <div class="cta-row"><a class="btn-solid" id="dlg-mail" href="#">Open email app</a><button type="button" class="btn-line" id="dlg-copy">Copy address</button></div>
+  <p class="fine">Prefer LinkedIn? <a href="https://www.linkedin.com/in/anhngoc-vu/" target="_blank" rel="noopener">Message me there</a>.</p>
+</dialog>
 <script>
 const lb=document.getElementById('lb'),li=lb.querySelector('img');
 document.addEventListener('click',e=>{const t=e.target;
@@ -415,6 +430,21 @@ document.addEventListener('click',e=>{const t=e.target;
  else if(lb.contains(t)){lb.classList.remove('on')}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
 document.addEventListener('play',e=>{document.querySelectorAll('video').forEach(v=>{if(v!==e.target)v.pause()})},true);
+
+// Contact: the address is not in the HTML; it is decoded when someone clicks
+const dlg=document.getElementById('contact-dlg');
+const mail=()=>atob('dnUuYW5obmdvYzI5QGdtYWlsLmNvbQ==');
+document.querySelectorAll('.js-contact').forEach(b=>b.addEventListener('click',()=>{
+  const a=mail();
+  document.getElementById('dlg-addr').textContent=a;
+  document.getElementById('dlg-mail').href='mailto:'+a+'?subject='+encodeURIComponent('Opportunity: Brand Manager / Marketing Leader');
+  document.getElementById('dlg-copy').textContent='Copy address';
+  dlg.showModal();
+}));
+document.getElementById('dlg-copy').addEventListener('click',async e=>{
+  try{await navigator.clipboard.writeText(mail());e.target.textContent='Copied ✓'}catch(_){e.target.textContent='Select & copy above'}
+});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 
 // Specialties -> filter projects by category
 const cats=[...document.querySelectorAll('section.cat')],btns=[...document.querySelectorAll('.spec-btn')],hint=document.getElementById('spec-hint');

@@ -166,3 +166,30 @@ footer p { margin: 0; }
 
 /* landscape gallery images share one 16:9 frame so neighbours match */
 .gallery .land img { aspect-ratio: 16 / 9; object-fit: cover; width: 100%; }
+
+/* open-to-work CTA + contact */
+.open { display: inline-flex; align-items: center; gap: 10px; margin: 6px 0 0; font-size: .9rem; font-weight: 600; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: #1f9d55; box-shadow: 0 0 0 0 rgba(31,157,85,.5); animation: pulse 2s infinite; }
+@keyframes pulse { 70% { box-shadow: 0 0 0 9px rgba(31,157,85,0); } 100% { box-shadow: 0 0 0 0 rgba(31,157,85,0); } }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
+.btn-solid, .btn-line {
+  display: inline-block; padding: 13px 24px; border-radius: 999px; font: inherit; font-size: .92rem; font-weight: 600;
+  text-decoration: none; cursor: pointer; border: 1.5px solid var(--ink); transition: .15s;
+}
+.btn-solid { background: var(--ink); color: #fff; }
+.btn-solid:hover { background: #333; }
+.btn-line { background: transparent; color: var(--ink); }
+.btn-line:hover { background: var(--ink); color: #fff; }
+.nav-cta { padding: 7px 16px; border-radius: 999px; border: 0; background: var(--ink); color: #fff; font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer; }
+.nav-cta:hover { background: #333; }
+.closing { text-align: left; padding: clamp(32px, 6vw, 72px) 0 0; }
+.closing-h { display: block; border: 0; margin: 14px 0 6px; padding: 0; font-size: clamp(2.2rem, 6vw, 5rem); letter-spacing: -.05em; line-height: .98; }
+.closing { max-width: var(--max); margin-left: auto; margin-right: auto; padding-left: clamp(16px, 4vw, 40px); padding-right: clamp(16px, 4vw, 40px); }
+
+dialog { border: 0; padding: 32px; width: min(92vw, 460px); background: var(--paper); box-shadow: var(--shadow); font-family: inherit; }
+dialog::backdrop { background: rgba(17,17,17,.6); }
+dialog h3 { margin: 0 0 6px; font-size: 1.6rem; letter-spacing: -.03em; }
+dialog p { margin: 0 0 12px; }
+dialog .addr { font-weight: 700; font-size: 1.1rem; word-break: break-all; padding: 12px 14px; background: #fff; border: 1px solid var(--line); }
+dialog .fine { margin: 18px 0 0; font-size: .85rem; color: var(--mut); }
+dialog .x { position: absolute; top: 10px; right: 14px; border: 0; background: none; font-size: 1.8rem; line-height: 1; cursor: pointer; }
