@@ -83,9 +83,25 @@ h2 .count { font-size: clamp(3rem, 8vw, 6.5rem); line-height: .8; letter-spacing
 .logos { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: flex-end; }
 .logos img { height: 64px; width: auto; max-width: 100%; cursor: zoom-in; }
 
-/* specialties */
+/* specialties = category filter */
 .spec ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
-.spec li { padding: 22px 20px; background: var(--paper); box-shadow: var(--shadow); font-weight: 700; font-size: 1.1rem; letter-spacing: -.02em; }
+.spec-btn {
+  width: 100%; height: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; text-align: left;
+  padding: 22px 20px; border: 0; background: var(--paper); box-shadow: var(--shadow); cursor: pointer;
+  font: inherit; color: var(--ink); transition: transform .15s, background .15s, color .15s;
+}
+.spec-btn span { font-weight: 700; font-size: 1.1rem; letter-spacing: -.02em; }
+.spec-btn small { font-size: .78rem; font-weight: 500; color: var(--mut); }
+.spec-btn::after { content: "View projects →"; margin-top: 8px; font-size: .78rem; font-weight: 600; opacity: 0; transition: opacity .15s; }
+.spec-btn:hover, .spec-btn:focus-visible { transform: translateY(-3px); }
+.spec-btn:hover::after, .spec-btn:focus-visible::after { opacity: 1; }
+.spec-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.spec-btn[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.spec-btn[aria-pressed="true"] small { color: #bbb; }
+.spec-btn[aria-pressed="true"]::after { content: "Showing · click to clear"; opacity: 1; }
+.spec-hint:not([hidden]) { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 30; margin: 0; padding: 10px 18px; border-radius: 999px; background: var(--ink); color: #fff; font-size: .85rem; font-weight: 500; box-shadow: var(--shadow); white-space: nowrap; }
+.spec-hint button { border: 0; background: none; padding: 0 0 0 4px; font: inherit; font-weight: 700; color: #fff; text-decoration: underline; cursor: pointer; }
+.is-hidden { display: none; }
 
 /* experience */
 .job { display: grid; grid-template-columns: 240px 1fr; gap: 28px; padding: 28px 0; border-top: 1px solid var(--line); }
